@@ -2,6 +2,7 @@ import requests
 import json
 import os
 from dotenv import load_dotenv
+from transform import transform_articles
 
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), '.env'))
 
@@ -21,13 +22,10 @@ response = requests.get(url, params=params)
 
 data = response.json()
 
-print(json.dumps(data, indent=2))
-
 articles = data["articles"]
+cleaned = transform_articles(articles)
 
-for article in articles:
+for article in cleaned:
 	print("---")
-	print("Title:",article["title"])
-	print("Source:",article["source"]["name"])
-	print("Publised:",article["publishedAt"])
-	print("Description:",article["description"])
+	for key, value in article.items():
+		print(f"{key}: {value}")
