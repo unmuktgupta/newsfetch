@@ -29,3 +29,6 @@ for article in cleaned:
 	print("---")
 	for key, value in article.items():
 		print(f"{key}: {value}")
+
+from load import insert_articles
+insert_articles(cleaned)
